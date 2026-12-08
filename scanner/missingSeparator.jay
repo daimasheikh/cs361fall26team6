@@ -1,6 +1,0 @@
-void main(){
-int i;
-if (i < 7 {
-i = 1;
-}
-}

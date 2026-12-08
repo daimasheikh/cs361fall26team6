@@ -183,7 +183,7 @@ public class TokenStream {
 
 	private boolean isKeyword(String s) {
 		// JAY is case sensitive: only the lower-case words are keywords.
-		return s.equals("bool") || s.equals("boolean") || s.equals("else")
+		return s.equals("boolean") || s.equals("else")
 				|| s.equals("if") || s.equals("int") || s.equals("main")
 				|| s.equals("while") || s.equals("void");
 	}
