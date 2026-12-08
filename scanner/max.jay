@@ -1,9 +1,0 @@
-void main(){
-	int x,y,max;
-	if (x > y){
-		max = x;
-}
-else {
-	max = y;
-}
-}
