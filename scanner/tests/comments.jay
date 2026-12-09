@@ -1,0 +1,5 @@
+// leading comment
+void main(){
+int i; // trailing comment
+i = 10 / 2; // division, not a comment
+}
