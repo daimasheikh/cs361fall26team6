@@ -90,3 +90,33 @@ Abstract syntax of the JAY Program:
       Variable: i
       Value: 7
 ```
+
+## Parser test suite (`scanner/tests/`)
+
+Run from `scanner/`: `java ParserDemo tests/<file>.jay`
+
+### Valid programs (parser prints the AST)
+
+| File | What it tests |
+|---|---|
+| `assign.jay` | declaration and a simple assignment |
+| `if.jay` | if/else with `==` and block bodies |
+| `max.jay` | comma-separated declarations, if/else with `>` |
+| `or.jay` | `\|\|` on booleans |
+| `while.jay` | while loop with `i = i + 1` |
+| `precedence.jay` | `a + b * c` gives `*` nested under `+` |
+| `nested.jay` | blocks inside blocks, `;` as a Skip |
+| `comments.jay` | `//` comments skipped, `/` still works as divide |
+| `notequal.jay` | `!=` scanned as one token |
+| `semantic.jay` | `x = true` with int `x` still parses: the parser checks grammar, not types |
+
+### Invalid programs (parser reports the first syntax error)
+
+| File | Error printed |
+|---|---|
+| `ifBrace.jay` | Expecting: ( But saw: Separator = { |
+| `missingSemicolon.jay` | Expecting: ; But saw: Separator = } |
+| `missingSeparator.jay` | Expecting: ) But saw: Separator = { |
+| `whileNoParen.jay` | Expecting: ( But saw: Identifier = i |
+| `badToken.jay` | Expecting: ; But saw: Other = @ |
+| `missingBrace.jay` | Expecting: Statement But saw: Other = (empty, end of file) |
